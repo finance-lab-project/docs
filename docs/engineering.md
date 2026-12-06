@@ -43,3 +43,11 @@ The reviewer checks the exact PR head, findings and acceptance evidence. A new p
 | December 6, 2026 | GitHub Pages deployed the public observability portal. | [Deployment](https://github.com/finance-lab-project/observability/actions/runs/47631645785) |
 
 For current release history, use the [product releases](https://github.com/finance-lab-project/product/releases), [historical backend releases](https://github.com/finance-lab-project/backend/releases) and [production acceptance issue](https://github.com/finance-lab-project/backend/issues/2).
+
+## Observability walkthrough
+
+This walkthrough follows a public pull request through an observed CI interval, using the [public observability portal](https://finance-lab-project.github.io/observability/) and a [recent integration run](https://github.com/finance-lab-project/product/actions/runs/47617295537).
+
+1. The portal shows the total duration of the observed CI job. This timestamp is measured from the run's start and completion events.
+2. Provider spans for some steps may be unavailable in the portal if the CI environment does not expose them. In such cases, only the measured timestamps are displayed.
+3. You can follow the linked source run to see the exact commit and the logs of the job, verifying the same start and end times reported by the portal.
