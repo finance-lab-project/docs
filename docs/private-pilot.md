@@ -39,7 +39,8 @@ Before the **first** start, select a fresh rehearsal file in a dedicated systemd
 
 ```ini
 [Service]
-Environment=BUDGET_DB=/var/lib/finance-budget/pilot-check.sqlite
+ExecStart=
+ExecStart=/usr/bin/java --enable-native-access=ALL-UNNAMED -jar /opt/finance-budget/current.jar --spring.profiles.active=pilot --spring.datasource.url=jdbc:sqlite:/var/lib/finance-budget/pilot-check.sqlite
 ```
 
 Run `systemctl daemon-reload`, `systemctl start finance-budget` and `systemctl status finance-budget`. A local `curl -I http://127.0.0.1:18084/settings` should redirect to sign-in. Keep the upstream bound to loopback. The existing Caddy HTTPS site will proxy to this upstream during #24. Before that switch, the public hostname still serves the previous app.
