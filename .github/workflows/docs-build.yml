@@ -21,3 +21,14 @@ jobs:
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - uses: actions/checkout@v7
+        with:
+          repository: finance-lab-project/backend
+          ref: 3fb9dba88c46d3afe3db796ce7b3357c168dcdab
+          path: .evidence/backend
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: mvn -B -ntp -Dbackend.checkout=.evidence/backend test
