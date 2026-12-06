@@ -2,7 +2,7 @@
 
 **Reviewed and accepted by Anton · 14 November 2026 · [Issue #5](https://github.com/finance-lab-project/finance-lab/issues/5)**
 
-Build one Java/Spring Boot web application in this repository. It serves responsive HTML with Spring MVC and Thymeleaf and keeps the budget in a server-side SQLite database on durable local disk. Both browsers open the same application. A successful **Сохранить** commits the month once, and either device can read it on its next request.
+The November decision selected one Java/Spring Boot application for Budget v1. The application now lives in [backend](https://github.com/finance-lab-project/backend). New React screens live in [frontend](https://github.com/finance-lab-project/frontend). [Current repository boundaries](./repository-boundaries.md) describe the migration. The original application serves responsive HTML with Spring MVC and Thymeleaf and keeps the budget in a server-side SQLite database on durable local disk. Both browsers open the same application. A successful **Сохранить** commits the month once, and either device can read it on its next request.
 
 ## What the prototype established
 
