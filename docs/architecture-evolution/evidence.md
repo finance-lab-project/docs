@@ -1,5 +1,6 @@
 # Finance Lab architecture evolution
 
+The November report records observations from earlier prototypes. Where a prototype has since moved to a private archive, the citation points to the public November record. It documents the observation at that time.
 Evidence reviewed on 26 November 2026 for [issue #26][issue]. Dates identify recorded milestones and may overlap. **Documented** identifies what a commit, decision or PR records. **Reported** identifies a historical run or observation recorded by its participants. **Recollection** identifies the author's later account. **Interpretation** identifies an inference from the records.
 
 This review checked the original frontend commit, the Python run record and adapter, the architecture decisions, the merged PRs, the launch issue and the release-candidate CI log. Historical tests and provider calls are attributed to the people or CI jobs that ran them. The archive preserves the evidence needed to review the timeline.
@@ -41,9 +42,9 @@ This review checked the original frontend commit, the Python run record and adap
 Disclosure review against [issue #26][issue] uses public project references and synthetic examples only. Private financial data, internal employer architecture and source code, and non-public operational details are excluded. Evidence gaps above remain open for the technical report.
 
 [issue]: https://github.com/finance-lab-project/finance-lab/issues/26
-[fe1]: https://github.com/finance-lab-project/frontend/pull/1
-[fe35]: https://github.com/finance-lab-project/frontend/pull/35
-[pf21]: https://github.com/finance-lab-project/platform/pull/21
+[fe1]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L44
+[fe35]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L45
+[pf21]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L46
 [tool]: https://github.com/anton415/finance-lab-agent/blob/e46ffee744661117654e54ec048908be61c520fd/docs/t1/t1-2-read-only-budget-tool.md
 [launch]: https://github.com/finance-lab-project/finance-lab/issues/24
 [ci]: https://github.com/finance-lab-project/finance-lab/actions/runs/44869615186/job/136740965177
@@ -53,9 +54,9 @@ Disclosure review against [issue #26][issue] uses public project references and 
 [agent3]: https://github.com/anton415/finance-lab-agent/pull/3
 [agent4]: https://github.com/anton415/finance-lab-agent/pull/4
 [adr]: https://github.com/anton415/finance-lab/blob/a214a664f5409e91c10ec4468a53c2a104936bc5/docs/architecture/decisions/0026-least-privilege-ai-agent-human-approved-writes.md#L3-L13
-[vaadin]: https://github.com/finance-lab-project/app/blob/43d51524ad1c8938b57624b1a9ee393da72d42e4/docs/architecture.md#L3-L29
-[app16]: https://github.com/finance-lab-project/app/pull/16
-[app12]: https://github.com/finance-lab-project/app/pull/12
+[vaadin]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L56
+[app16]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L57
+[app12]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/evidence.md#L58
 [spring8]: https://github.com/finance-lab-project/finance-lab/pull/8
 [spring]: https://github.com/finance-lab-project/finance-lab/blob/b158ae68e6d6a0f415ade9fc8430238e60869121/docs/implementation-approach.md#L3-L25
 [release]: https://github.com/finance-lab-project/finance-lab/releases/tag/v0.1.0

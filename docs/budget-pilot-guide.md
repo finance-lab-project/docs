@@ -42,7 +42,7 @@ resubmission in that case. To rehearse, use a temporary state directory and
 `--sink "$temporary_mail_directory"` in place of the recipient file. This writes a
 local message addressed to `owner@example.invalid`.
 
-The [first personal release, v0.1.0](https://github.com/finance-lab-project/finance-lab/releases/tag/v0.1.0) replaces the [previous Yandex Cloud application](https://github.com/finance-lab-project/app/issues/6) at the existing address. The new owner starts with an empty SQLite budget. The [launch issue](https://github.com/finance-lab-project/finance-lab/issues/24) covers the switch and retirement of the legacy PostgreSQL budget database.
+The [first personal release, v0.1.0](https://github.com/finance-lab-project/finance-lab/releases/tag/v0.1.0) replaces the previous Yandex Cloud application at the existing address. The new owner starts with an empty SQLite budget. The [launch issue](https://github.com/finance-lab-project/finance-lab/issues/24) covers the switch and retirement of the legacy PostgreSQL budget database.
 
 ## Run the private pilot
 

@@ -1,5 +1,6 @@
 # From Overengineering to Pragmatic Architecture: An Evolutionary Case Study of Finance Lab
 
+The November report records observations from earlier prototypes. Where a prototype has since moved to a private archive, the citation points to the public November record. It documents the observation at that time.
 ## Abstract
 
 Finance Lab moved from a browser-local budgeting frontend and a separate AI learning experiment to a Java/Vaadin application backed by PostgreSQL, then to a Spring Boot and SQLite pilot. The final decision prioritized a shared saved budget on desktop and phone for one owner with occasional writes. The earlier PostgreSQL application reached deployment, and the SQLite pilot passed recorded release-candidate checks. The record supports a change in deployment topology and documents selected workflows. Comparative delivery speed, maintenance effort, and operating costs remain unmeasured. [Evidence timeline][evidence] · [Pilot decision][spring] · [Launch record][launch]
@@ -117,17 +118,17 @@ Suggested citation for review: [Confirmed author(s)]. ([Publication year]). *Fro
 - [Accepted Spring Boot and SQLite implementation decision](https://github.com/finance-lab-project/finance-lab/blob/b158ae68e6d6a0f415ade9fc8430238e60869121/docs/implementation-approach.md#L3-L25)
 - [Release PR #34, packaged candidate and local restore rehearsal](https://github.com/finance-lab-project/finance-lab/pull/34)
 - [Issue #24, private pilot launch verification](https://github.com/finance-lab-project/finance-lab/issues/24)
-- [Frontend settings PR](https://github.com/finance-lab-project/frontend/pull/35)
+- [Frontend settings PR](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L120)
 - [Python prototype read-only budget tool run](https://github.com/anton415/finance-lab-agent/blob/e46ffee744661117654e54ec048908be61c520fd/docs/t1/t1-2-read-only-budget-tool.md)
 - [Frontend initialization commit](https://github.com/anton415/finance-lab/commit/c6a542972c1ad2738cc708c49fbe72e13d1c84f6)
-- [Frontend import](https://github.com/finance-lab-project/frontend/pull/1)
+- [Frontend import](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L123)
 - [Python prototype live model call record](https://github.com/anton415/finance-lab-agent/blob/1996491138679510a32824defdcae8d7b453bf0b/docs/t1/day2-yandex-model-call.md#L3-L23)
 - [Adapter commit](https://github.com/anton415/finance-lab-agent/blob/1996491138679510a32824defdcae8d7b453bf0b/src/finance_lab_agent/yandex.py)
 - [ADR-026](https://github.com/anton415/finance-lab/blob/a214a664f5409e91c10ec4468a53c2a104936bc5/docs/architecture/decisions/0026-least-privilege-ai-agent-human-approved-writes.md#L3-L13)
-- [Platform planning PR](https://github.com/finance-lab-project/platform/pull/21)
-- [Vaadin decision](https://github.com/finance-lab-project/app/blob/43d51524ad1c8938b57624b1a9ee393da72d42e4/docs/architecture.md#L3-L29)
-- [App PR #16, custom ORM and PostgreSQL integration](https://github.com/finance-lab-project/app/pull/16)
-- [App PR #12, Budget fix and release](https://github.com/finance-lab-project/app/pull/12)
+- [Platform planning PR](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L127)
+- [Vaadin decision](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L128)
+- [App PR #16, custom ORM and PostgreSQL integration](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L129)
+- [App PR #12, Budget fix and release](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L130)
 - [Decision PR #8](https://github.com/finance-lab-project/finance-lab/pull/8)
 - [Finance Lab v0.1.0 release](https://github.com/finance-lab-project/finance-lab/releases/tag/v0.1.0)
 - [Source revision](https://github.com/finance-lab-project/finance-lab/commit/220cfdb47b737f248192b396dbf5c3185407ac3a)
@@ -139,17 +140,17 @@ Suggested citation for review: [Confirmed author(s)]. ([Publication year]). *Fro
 [spring]: https://github.com/finance-lab-project/finance-lab/blob/b158ae68e6d6a0f415ade9fc8430238e60869121/docs/implementation-approach.md#L3-L25
 [release-pr]: https://github.com/finance-lab-project/finance-lab/pull/34
 [launch]: https://github.com/finance-lab-project/finance-lab/issues/24
-[fe35]: https://github.com/finance-lab-project/frontend/pull/35
+[fe35]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L142
 [tool]: https://github.com/anton415/finance-lab-agent/blob/e46ffee744661117654e54ec048908be61c520fd/docs/t1/t1-2-read-only-budget-tool.md
 [frontend-init]: https://github.com/anton415/finance-lab/commit/c6a542972c1ad2738cc708c49fbe72e13d1c84f6
-[fe1]: https://github.com/finance-lab-project/frontend/pull/1
+[fe1]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L145
 [live]: https://github.com/anton415/finance-lab-agent/blob/1996491138679510a32824defdcae8d7b453bf0b/docs/t1/day2-yandex-model-call.md#L3-L23
 [adapter]: https://github.com/anton415/finance-lab-agent/blob/1996491138679510a32824defdcae8d7b453bf0b/src/finance_lab_agent/yandex.py
 [adr]: https://github.com/anton415/finance-lab/blob/a214a664f5409e91c10ec4468a53c2a104936bc5/docs/architecture/decisions/0026-least-privilege-ai-agent-human-approved-writes.md#L3-L13
-[pf21]: https://github.com/finance-lab-project/platform/pull/21
-[vaadin]: https://github.com/finance-lab-project/app/blob/43d51524ad1c8938b57624b1a9ee393da72d42e4/docs/architecture.md#L3-L29
-[app16]: https://github.com/finance-lab-project/app/pull/16
-[app12]: https://github.com/finance-lab-project/app/pull/12
+[pf21]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L149
+[vaadin]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L150
+[app16]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L151
+[app12]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/docs/architecture-evolution/report.md#L152
 [spring8]: https://github.com/finance-lab-project/finance-lab/pull/8
 [release]: https://github.com/finance-lab-project/finance-lab/releases/tag/v0.1.0
 [revision]: https://github.com/finance-lab-project/finance-lab/commit/220cfdb47b737f248192b396dbf5c3185407ac3a

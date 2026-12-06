@@ -163,13 +163,14 @@ BUDGET_DB="$restore_dir/budget.sqlite" BUDGET_BIND=127.0.0.1 \
 1. Build with `mvn verify` and stop if it fails. Set
    `RESTORE_JAR="$PWD/target/finance-lab-0.5.0.jar"`; record its version and
    SHA-256 with the synthetic backup and use the same JAR for both instances.
-   In a separate shell, start a disposable source instance with the following commands.
+   Start the disposable source instance from the backend checkout in the same shell where you set `RESTORE_JAR`.
    Enter a rehearsal password at the hidden prompts, then sign in as `pilot-owner`.
    Keep this process running while taking the synthetic snapshot.
 
    ```sh
    set -e
    source_dir=$(mktemp -d)
+   printf 'Rehearsal source database: %s/source.sqlite\n' "$source_dir"
    entry=$(htpasswd -nBC 12 pilot-owner)
    BUDGET_PILOT_PASSWORD_HASH="${entry#pilot-owner:}" \
      java --enable-native-access=ALL-UNNAMED -jar "${RESTORE_JAR:?Set the tested JAR path}" \
@@ -183,7 +184,7 @@ BUDGET_DB="$restore_dir/budget.sqlite" BUDGET_BIND=127.0.0.1 \
    5,500 ₽ spent in the essential category. In March save 2,000 ₽ for that
    category, then correct it to 2,500 ₽.
 3. Record March's category plan, saved actual and opening buffer, and the
-   year's actual spending. Take and check the snapshot while the source app
+   year's actual spending. In a second shell, set `BUDGET_DB` to the path printed by the source process and `RESTORE_JAR` to the same verified absolute JAR path. Take and check the snapshot while the source app
    runs. Copy the verified snapshot to a fresh restore directory with
    `budget-snapshot.py create`.
 4. Start the copy with the same fixed month, the same pilot login and port
