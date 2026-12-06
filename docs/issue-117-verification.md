@@ -1,6 +1,6 @@
 # Synthetic opening-balance explanation
 
-Run the comparison from the repository root with Node.js. The acceptance tests also use Python 3 to check the live verifier's help without a signed-in account.
+Run the comparison from the root of the [backend checkout](https://github.com/finance-lab-project/backend/tree/3fb9dba88c46d3afe3db796ce7b3357c168dcdab) with Node.js. The acceptance tests also use Python 3 to check the live verifier's help without a signed-in account.
 
 ```sh
 node prototypes/financial-explanation/compare.cjs complete

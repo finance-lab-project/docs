@@ -2,7 +2,9 @@
 
 Issue #78 · December 5 release · M7 plan item 32 · sprint start 2026-11-28 (Moscow).
 
-The 16 areas and formula-cell counts come from the approved anonymized inspection. The [Budget scope](product-scope.md) and current application determine coverage. Examples use synthetic inputs. Formulas for proposed screens are acceptance examples. Exact workbook behavior outside the approved evidence requires private comparison, including the cases called out below.
+The 16 areas and formula-cell counts come from the approved anonymized inspection. The [Budget scope](product-scope.md) and the application at the time of assessment determined coverage. Examples use synthetic inputs. Formulas for proposed screens are acceptance examples. Exact workbook behavior outside the approved evidence requires private comparison, including the cases called out below.
+
+This is the historical assessment from [issue #78 at c27f2a9](https://github.com/finance-lab-project/finance-lab/commit/c27f2a98a901b5c8830b9178f2a1a03e03a0b8fb), with [issue #115 follow-ups](https://github.com/finance-lab-project/finance-lab/commit/a180e60fddc56a62a8e42b1a3b90e42eeb987c3b). Coverage labels, proposed changes and amounts in the tables describe that assessment. Later versions added market valuations and recorded-month averages. The linked tests below show the implementation at the backend migration revision.
 
 ## Coverage by source area
 
@@ -77,16 +79,16 @@ A fictional December decision to defer buying a particular fund at that date bel
 [budget-test]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java
 [fire-test]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java
 [monthly-plan]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/main/resources/sql/queries/read-month.sql#L6
-[monthly-actuals]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L78
-[monthly-carry]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L416
-[march-report]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L357
-[past-year-report]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L393
-[plan-cap]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/PlanCalculatorTest.java#L25
+[monthly-actuals]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L967
+[monthly-carry]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L2651
+[march-report]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L1368
+[past-year-report]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L2333
+[plan-cap]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/PlanCalculatorTest.java#L11
 [annual-rounding]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/PlanCalculatorTest.java#L54
-[saved-expenses]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L744
-[saved-zero]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L768
-[fire-capital]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L114
-[fire-cutoff]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L79
-[fire-incomplete]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L89
+[saved-expenses]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L3095
+[saved-zero]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L3119
+[fire-capital]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L29
+[fire-cutoff]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L29
+[fire-incomplete]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L29
 [fire-income]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/FireTest.java#L29
-[investment-results]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L171
+[investment-results]: https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/src/test/java/org/financelab/budget/MarchBudgetTest.java#L1151

@@ -1,5 +1,7 @@
 # SQLite backup and recovery
 
+Run the commands below from the [backend checkout](https://github.com/finance-lab-project/backend/tree/3fb9dba88c46d3afe3db796ce7b3357c168dcdab), which contains the snapshot scripts and service units.
+
 ## Take a snapshot
 
 The application can keep running. The script opens the source read-only and uses

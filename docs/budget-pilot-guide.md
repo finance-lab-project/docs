@@ -52,7 +52,7 @@ SQLite storage, the systemd unit, credential recovery and the two-device release
 
 ## Run the local fixture
 
-Use JDK 25, Maven 3.9 or newer and OpenSSL. From the repository root, run
+Use JDK 25, Maven 3.9 or newer and OpenSSL. From the root of the [backend checkout](https://github.com/finance-lab-project/backend/tree/3fb9dba88c46d3afe3db796ce7b3357c168dcdab), run
 the Maven tests and package the application, then start it with a temporary
 SQLite database and two disposable accounts, `owner-a` and `owner-b`.
 The following example uses a POSIX shell.
