@@ -29,3 +29,8 @@ slug: /
 - [Sber retail savings source assessment](./sber-retail-savings-source.md)
 - [SQLite backup and recovery](./sqlite-backup.md)
 - [Workbook workflow follow-ups](./workbook-workflow-follow-ups.md)
+
+- [Contributor handbook](./contribute.md)
+- [Engineering and release journal](./engineering.md)
+- [Design and component index](./design.md)
+- [Contribution roadmap](./roadmap.md)

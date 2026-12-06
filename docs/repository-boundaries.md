@@ -6,7 +6,7 @@ December 4, 2026 · [Architecture issue #234](https://github.com/finance-lab-pro
 
 The component repositories now receive changes directly. The backend owns Spring Boot, the database, authentication, calculations and the API. The frontend owns React, the Material 3 components, translations and the typed client. This handbook owns product and contributor guides. Observability owns metrics, dashboards, monitoring configuration and the public status generator. Private backup and recovery run in release-operations.
 
-The product root will pin all four public components and verify a synthetic Budget journey before taking ownership of new product releases. The published [v0.5.0 binary and checksum](https://github.com/finance-lab-project/backend/releases/tag/v0.5.0) stay in backend.
+The [product root](https://github.com/finance-lab-project/product) pins all four public components and verifies a synthetic two-owner Budget journey. New root releases require live acceptance after recovery. The published [v0.5.0 binary and checksum](https://github.com/finance-lab-project/backend/releases/tag/v0.5.0) stay in backend.
 
 Two open design proposals inform the Budget migration. [PR #232 at 50a8145](https://github.com/finance-lab-project/finance-lab/pull/232/files/50a8145623024d306496bb14029089e36c17cab0) contains the workspace navigation, static Budget proposal and bilingual template changes. [PR #205 at a896a76](https://github.com/finance-lab-project/finance-lab/pull/205/files/a896a769ffa33deced691d3aa3595c31b94e5748) includes the responsive application, editing and public status design. Their overlapping templates are proposals. Preserve the signed-in Thymeleaf route while qualifying each React screen. Review status-page changes in observability.
 
