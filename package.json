@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "build": "docusaurus build",
-    "start": "docusaurus start"
+    "start": "docusaurus start",
+    "build:public": "FINANCE_LAB_PUBLIC_DOCS=true docusaurus build --out-dir build-public",
+    "handbook": "npm ci --no-audit --no-fund && FINANCE_LAB_PUBLIC_DOCS=true docusaurus start --host 127.0.0.1"
   },
   "engines": {
     "node": ">=22"
