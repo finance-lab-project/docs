@@ -117,3 +117,11 @@ covers historical entry and recalculation from newly entered expenses.
   real SQLite file, direct month requests by a second owner, stale revisions,
   validation, and reopening the database after an application restart. It also
   covers the independent 20 000 → 25 000 ₽ replacement in AC-04.
+
+### Keyboard instructions for the Budget pilot
+
+For users navigating with a keyboard, the walkthrough follows a simple path:
+1. Use the **Tab** key to move focus between interactive elements (like the month selector or the **Сохранить** button).
+2. Use the **Enter** or **Space** key to activate the focused button or open a dropdown.
+3. To open the March income editor, navigate to the month selector, select March, and then use **Tab** to reach the **Редактировать** button and press **Enter**.
+4. After editing a value, press **Tab** to reach **Сохранить** and press **Enter** to save the changes. The updated amount will be confirmed on the screen.
