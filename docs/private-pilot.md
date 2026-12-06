@@ -42,7 +42,7 @@ Before the **first** start, select a fresh rehearsal file in a dedicated systemd
 Environment=BUDGET_DB=/var/lib/finance-budget/pilot-check.sqlite
 ```
 
-Run `systemctl daemon-reload`, `systemctl start finance-budget` and `systemctl status finance-budget`. A local `curl -I http://127.0.0.1:18084/` should redirect to sign-in. Keep the upstream bound to loopback. The existing Caddy HTTPS site will proxy to this upstream during #24. Before that switch, the public hostname still serves the previous app.
+Run `systemctl daemon-reload`, `systemctl start finance-budget` and `systemctl status finance-budget`. A local `curl -I http://127.0.0.1:18084/settings` should redirect to sign-in. Keep the upstream bound to loopback. The existing Caddy HTTPS site will proxy to this upstream during #24. Before that switch, the public hostname still serves the previous app.
 
 Run the following check through the permanent HTTPS route during #24 while the rehearsal file is selected and before admitting real writes.
 

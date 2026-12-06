@@ -138,8 +138,8 @@ Set `RESTORE_JAR` to the absolute path of the application JAR recorded for this
 backup. Verify its version and SHA-256 against the backup's operations record;
 do not substitute a different release or select an arbitrary JAR from `target/`.
 For a backup made with v0.5.0, use the recorded `finance-lab-0.5.0.jar`.
-Use that JAR and set the password hash for `pilot-owner` as
-described in the [pilot runbook](private-pilot.md#prepare-the-candidate). Start a
+With `htpasswd` installed, generate a disposable bcrypt password for the
+rehearsal in the same shell that starts Java. Start a
 separate loopback instance on a free port. The `pilot` profile keeps demo seeding
 disabled. Sign in and check the saved month and year before using the recovered
 database.
@@ -147,6 +147,9 @@ database.
 ```sh
 : "${RESTORE_JAR:?Set RESTORE_JAR to the verified JAR for this backup}"
 test -f "$RESTORE_JAR" || exit 1
+entry=$(htpasswd -nBC 12 pilot-owner) || exit 1
+export BUDGET_PILOT_PASSWORD_HASH="${entry#pilot-owner:}"
+unset entry
 BUDGET_DB="$restore_dir/budget.sqlite" BUDGET_BIND=127.0.0.1 \
   java --enable-native-access=ALL-UNNAMED -jar "$RESTORE_JAR" \
   --spring.profiles.active=pilot --server.port=18086
