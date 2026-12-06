@@ -1,6 +1,6 @@
 # SQLite backup and recovery
 
-Run the commands below from the [backend checkout](https://github.com/finance-lab-project/backend/tree/3fb9dba88c46d3afe3db796ce7b3357c168dcdab), which contains the snapshot scripts and service units.
+Run the commands below from the [backend checkout](https://github.com/finance-lab-project/backend/tree/16c92c9734aedbdb1b496a9f046b5a0c188a2e44), which contains the snapshot scripts and service units.
 
 ## Take a snapshot
 
@@ -24,11 +24,11 @@ to also compare the saved figures.
 
 ## Configure the weekly backup
 
-The [service](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/ops/finance-budget-backup.service) takes a snapshot on the pilot
+The [service](https://github.com/finance-lab-project/backend/blob/16c92c9734aedbdb1b496a9f046b5a0c188a2e44/ops/finance-budget-backup.service) takes a snapshot on the pilot
 VM and uploads an age-encrypted copy to private Object Storage under
 `database/sqlite/`. It downloads the ciphertext to verify its SHA-256, then runs
 the SQLite and figure checks against the snapshot used for that upload. The
-[timer](https://github.com/finance-lab-project/backend/blob/3fb9dba88c46d3afe3db796ce7b3357c168dcdab/ops/finance-budget-backup.timer) starts the job every Saturday at
+[timer](https://github.com/finance-lab-project/backend/blob/16c92c9734aedbdb1b496a9f046b5a0c188a2e44/ops/finance-budget-backup.timer) starts the job every Saturday at
 **03:00 Europe/Moscow** (00:00 UTC), including weeks without a release candidate.
 Systemd starts a missed run when the timer resumes.
 
@@ -163,9 +163,20 @@ BUDGET_DB="$restore_dir/budget.sqlite" BUDGET_BIND=127.0.0.1 \
 1. Build with `mvn verify` and stop if it fails. Set
    `RESTORE_JAR="$PWD/target/finance-lab-0.5.0.jar"`; record its version and
    SHA-256 with the synthetic backup and use the same JAR for both instances.
-   Use the startup command above with a fresh SQLite
-   path, a disposable password, `--server.port=18085` and
-   `--budget.current-month=2026-03`. Sign in as `pilot-owner`.
+   In a separate shell, start a disposable source instance with the following commands.
+   Enter a rehearsal password at the hidden prompts, then sign in as `pilot-owner`.
+   Keep this process running while taking the synthetic snapshot.
+
+   ```sh
+   set -e
+   source_dir=$(mktemp -d)
+   entry=$(htpasswd -nBC 12 pilot-owner)
+   BUDGET_PILOT_PASSWORD_HASH="${entry#pilot-owner:}" \
+     java --enable-native-access=ALL-UNNAMED -jar "${RESTORE_JAR:?Set the tested JAR path}" \
+     --spring.profiles.active=pilot --server.address=127.0.0.1 --server.port=18085 \
+     --spring.datasource.url="jdbc:sqlite:$source_dir/source.sqlite" --budget.current-month=2026-03
+   ```
+
 2. Save planning income of 10,000 ₽ and an investment target of 40%. Add an
    essential category with a 4,000 ₽ plan and a discretionary category with
    100% of the discretionary pool. In February history save 4,000 ₽ planned and
