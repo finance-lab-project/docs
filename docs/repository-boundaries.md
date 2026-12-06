@@ -2,7 +2,15 @@
 
 December 4, 2026 · [Architecture issue #234](https://github.com/finance-lab-project/finance-lab/issues/234)
 
-## Where the first PRs go
+## Current ownership
+
+The component repositories now receive changes directly. The backend owns Spring Boot, the database, authentication, calculations and the API. The frontend owns React, the Material 3 components, translations and the typed client. This handbook owns product and contributor guides. Observability owns metrics, dashboards, monitoring configuration and the public status generator. Private backup and recovery run in release-operations.
+
+The product root will pin all four public components and verify a synthetic Budget journey before taking ownership of new product releases. The published [v0.5.0 binary and checksum](https://github.com/finance-lab-project/backend/releases/tag/v0.5.0) stay in backend.
+
+Two open design proposals inform the Budget migration. [PR #232 at 50a8145](https://github.com/finance-lab-project/finance-lab/pull/232/files/50a8145623024d306496bb14029089e36c17cab0) contains the workspace navigation, static Budget proposal and bilingual template changes. [PR #205 at a896a76](https://github.com/finance-lab-project/finance-lab/pull/205/files/a896a769ffa33deced691d3aa3595c31b94e5748) includes the responsive application, editing and public status design. Their overlapping templates are proposals. Preserve the signed-in Thymeleaf route while qualifying each React screen. Review status-page changes in observability.
+
+## Original December 4 rollout decision
 
 Open the first design-system, gallery and Budget API PRs against `finance-lab-project/finance-lab:main`. Put new React/TypeScript/Vite and Storybook sources under a top-level `frontend/` directory. Keep Java in the existing Maven tree. The first frontend PR creates its package manifest and lockfile there. This gives the sprint dispatcher one writable target and the release operator the existing repository, tag and workflow names. A directory on a feature branch has no effect on the deployed application until explicitly integrated.
 
@@ -39,6 +47,6 @@ Budget owns monthly inputs, carryover and available amounts. Investments owns ac
 
 ## Legacy repositories
 
-The new product code starts from the active Finance Lab application. Archived prototypes are optional references. Their Java modules are absent from the active Maven dependencies. The [retention inventory](https://github.com/finance-lab-project/finance-lab/blob/e06fc91da968bedb02d11a0ac1b9193c89998a7e/docs/archive-retention.md) records historical links and the earlier disposition. Ownership, names and visibility can be handled separately from the first product PR.
+The new product code starts from the active Finance Lab application. Archived prototypes are optional references. Their Java modules are absent from the active Maven dependencies. The [retention inventory](./archive-retention.md) records historical links and the earlier disposition. Ownership, names and visibility can be handled separately from the first product PR.
 
 For archives leaving the organization, remove or replace public-facing links that will require personal-account access. Reusing a repository's old name removes GitHub's redirect, so point contributors to the new canonical repository explicitly. Audit the contents, history and licenses of any source selected for public reuse. Publish only the reviewed product sources and keep the archive inventory for private repositories out of public artifacts. [GitHub transfer behavior](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)
