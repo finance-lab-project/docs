@@ -21,6 +21,21 @@ jobs:
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Build and exercise the public reader journey
+        run: |
+          npm run build:public
+          mkdir "$RUNNER_TEMP/handbook-site"
+          ln -s "$PWD/build-public" "$RUNNER_TEMP/handbook-site/docs"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/handbook-site" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          python3 scripts/check_handbook.py http://127.0.0.1:8765/docs/
+      - name: Rehearse one synthetic contributor edit
+        run: |
+          printf '\nSynthetic contributor rehearsal example.\n' >> docs/design.md
+          npm run build:public
+          grep -Fq 'Synthetic contributor rehearsal example.' build-public/design/index.html
+          git restore docs/design.md
       - uses: actions/checkout@v7
         with:
           repository: finance-lab-project/backend
