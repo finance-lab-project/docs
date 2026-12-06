@@ -122,6 +122,7 @@ Use the storage endpoint, bucket, recovery credentials and age identity kept
 privately. Set `REFERENCE_JSON` to the private references for that backup.
 
 ```bash
+set -e
 restore_dir=$(mktemp -d)
 (
   set -euo pipefail
@@ -147,6 +148,8 @@ database.
 ```sh
 : "${RESTORE_JAR:?Set RESTORE_JAR to the verified JAR for this backup}"
 test -f "$RESTORE_JAR" || exit 1
+test -s "$restore_dir/budget.sqlite" || exit 1
+python3 ops/budget-snapshot.py check "$restore_dir/budget.sqlite" --reference "$REFERENCE_JSON" || exit 1
 entry=$(htpasswd -nBC 12 pilot-owner) || exit 1
 export BUDGET_PILOT_PASSWORD_HASH="${entry#pilot-owner:}"
 unset entry
