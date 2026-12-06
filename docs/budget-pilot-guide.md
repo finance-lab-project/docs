@@ -125,3 +125,13 @@ For users navigating with a keyboard, the walkthrough follows a simple path:
 2. Use the **Enter** or **Space** key to activate the focused button or open a dropdown.
 3. To open the March income editor, navigate to the month selector, select March, and then use **Tab** to reach the **Редактировать** button and press **Enter**.
 4. After editing a value, press **Tab** to reach **Сохранить** and press **Enter** to save the changes. The updated amount will be confirmed on the screen.
+   
+## Glossary
+
+- **Monthly remainder**: The amount of money left after subtracting planned spending from actual income for a given month.
+- **Spendable balance**: The total amount available to spend, which includes the monthly remainder plus any carryover from previous months.
+
+**Example (RU/EN):**
+Suppose a grocery category has a planned budget of ₽18,000. During the month, ₽16,500 is spent. There is no recorded carryover (₽0). 
+- The **monthly remainder** for this category is ₽1,500 (₽18,000 - ₽16,500).
+- The **spendable balance** is also ₽1,500, because there is no carryover. If there had been a carryover of, for example, ₽500 from the previous month, the spendable balance would be ₽2,000 (₽1,500 + ₽500).   
