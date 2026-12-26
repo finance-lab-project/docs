@@ -24,7 +24,7 @@ Open the first design-system, gallery and Budget API PRs against `finance-lab-pr
 | Observability | `ops/` | `observability` | Sanitized workflow and delivery measurements. Production operations remain with the release operator. |
 | Organization | Existing `.github` repository | `.github` | Organization profile and shared contributor guidance. Repository-specific workflows stay with the code they verify. |
 
-Each task has one implementing agent and PR. Use the repository containing the affected area as its context. For a contract change, pin the provider and consumer revisions in the handoff. The issue owner coordinates them under the existing sprint queue.
+Use one [product issue](https://github.com/finance-lab-project/product/issues) for the outcome and one draft PR per affected repository. For a contract change, pin the provider and consumer revisions in the same handoff. Follow the [component PR instructions](./contribute.md#open-the-pr).
 
 ```mermaid
 flowchart TD
