@@ -15,6 +15,8 @@ flowchart TD
   Java --> DB["SQLite"]
 ```
 
+Use the [product backlog](https://github.com/finance-lab-project/product#product-backlog) and the [component PR instructions](./contribute.md#open-the-pr). The sprint and automation records below are historical. Anton selects work, marks drafts ready and merges reviewed changes.
+
 ## How a change reaches main
 
 The issue records the expected outcome, owner and exact inputs. A maintainer triages external suggestions before a project agent takes work. An internal handoff identifies the approved repository and base commit, scope, acceptance examples and verification commands. For user-interface work, a designer records the accepted proposal and its editable revision. A backend-only issue can proceed directly to implementation.
