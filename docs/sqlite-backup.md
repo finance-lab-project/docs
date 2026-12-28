@@ -97,7 +97,9 @@ sudo systemctl restart finance-budget-backup.timer
 TZ=Europe/Moscow systemctl list-timers --all finance-budget-backup.timer
 ```
 
-## Gate deployment on the weekly check
+## Historical weekly check
+
+This pilot check records a scheduled backup. Current [release verification](./engineering.md#verify-a-release) requires a fresh backup, an independent restore and Anton’s separate authorization.
 
 ```sh
 sudo journalctl --utc -u finance-budget-backup.service --since '7 days ago' --no-pager
@@ -110,10 +112,7 @@ the stage or field that failed. Keep the receipt and the reference used for the
 run in the protected off-VM operations record. The journal contains no budget
 amounts.
 
-Defer deployment if the run failed, is still in progress, or lacks a success
-receipt for that window. If there were accepted writes after the verified
-snapshot, pause writes, update the references and rerun
-`sudo systemctl start finance-budget-backup.service` before switching the release.
+A missing or failed receipt or any subsequent writes invalidate the snapshot for a release. Keep the candidate on hold and refer it to the private operator.
 
 ## Restore to a fresh database
 
