@@ -50,6 +50,67 @@ flowchart TD
 
 The reviewer checks the exact PR head, findings and acceptance evidence. A new push requires checks and review on that revision. Preserve the issue and branch when correcting a finding. The [sprint tracker](https://github.com/finance-lab-project/finance-lab/issues/243) documents agent pairing and handoff receipts. The [context builder issue](https://github.com/finance-lab-project/finance-lab/issues/236) tracks automation. Consult the destination repository’s contributor instructions and any pinned shared catalog before starting. The [public observability portal](https://finance-lab-project.github.io/observability/) reports measured activity. Provider token counts can be unavailable.
 
+## Classify product work by discipline
+
+Use the [product queue](https://github.com/finance-lab-project/product/issues) to answer three questions about an issue.
+
+- **Where does it fit?** The milestone groups the work for a planned outcome. Anton approves release scope.
+- **What changes?** Keep the existing `component:*` and `type:*` labels for the affected areas and kind of work.
+- **Which skills does it exercise?** Add `discipline:*` labels for skills that the deliverable or its acceptance checks demonstrate. Revisit them when scope changes. They leave priority, ownership, permissions and release eligibility unchanged.
+
+| Label suffix (prefix each with `discipline:`) | Use when the work materially exercises |
+| --- | --- |
+| software-engineering | Java, Spring, SQL, React, Go or other implementation, testing, debugging and code quality |
+| system-design | Request/data flows, capacity, concurrency, scaling, consistency, resilience or distributed-system tradeoffs |
+| architecture | Component and service boundaries, architectural alternatives, ADRs, evolution and architecture fitness |
+| business-analysis | User outcomes, domain terminology, financial business rules, use cases, stakeholder needs and acceptance scenarios |
+| system-analysis | Functional and non-functional requirements, process/sequence/state models, data models, interfaces and traceability |
+| product-management | Value, roadmap, prioritization, scope, feedback, cost and outcome evaluation |
+| technical-leadership | Technical planning, coordination, review, risk, retrospectives and engineering improvement |
+| devops-sre | CI/CD, infrastructure, deployment, reliability, observability and recovery |
+| security | Authentication, authorization, privacy, threat modeling, secrets and security verification |
+| data-engineering | Storage, schemas, SQL, data integrity, pipelines, analytics and temporal data |
+
+For example, [designing the expense editor](https://github.com/finance-lab-project/product/issues/64) calls for business and system analysis. [Saving a category](https://github.com/finance-lab-project/product/issues/91) adds software engineering and system design to system analysis. The labels help you find the work. Use the linked decisions, code and tests to assess what someone can explain independently.
+
+### Discipline views
+
+A maintainer with project edit access can save these five table views in the existing project. Check that the issues already belong to the project. Applying a label does not add an issue to a project. Keep the existing backlog, release plan, fields, six statuses and automation intact.
+
+| View | GitHub Projects filter |
+| --- | --- |
+| Engineering | `repo:finance-lab-project/product is:issue is:open label:"discipline:software-engineering","discipline:data-engineering","discipline:devops-sre","discipline:security"` |
+| Architecture | `repo:finance-lab-project/product is:issue is:open label:"discipline:architecture"` |
+| System Design | `repo:finance-lab-project/product is:issue is:open label:"discipline:system-design"` |
+| Analysis | `repo:finance-lab-project/product is:issue is:open label:"discipline:business-analysis","discipline:system-analysis"` |
+| Management | `repo:finance-lab-project/product is:issue is:open label:"discipline:product-management","discipline:technical-leadership"` |
+
+[GitHub Projects filtering](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects) treats comma-separated values of one field as alternatives. An issue can appear in several views. Show title, status, milestone and labels, then group by milestone or status as needed.
+
+## Proportionate software development lifecycle
+
+Keep the evidence in the existing issue and linked PRs. For a small fix, a reproduction, focused test and review may suffice. For a substantial feature, Anton drafts the first meaningful analysis, design or critical code example. AI can critique it, explore alternatives and help implement or review the change.
+
+| Stage | Evidence to keep |
+| --- | --- |
+| Product management | User outcome, scope, exclusions, priority and owner decision |
+| Business analysis | Use case, domain terms, rules or a decision table and synthetic acceptance examples |
+| System analysis | Functional and non-functional requirements, contracts, normal and exception flows, and their tests |
+| System design and architecture | Data flow, constraints, alternatives and failure modes. Separate measured load from assumptions. Record consequential choices in a decision note. |
+| Software engineering | Focused component change, exact revision, runnable tests and synthetic fixtures |
+| Quality and review | Acceptance results, passing CI and independent Codex or Copilot review of the latest commit. Resolve findings and repeat checks and review after a push. |
+| Operations and release | Reviewed component pins, integration artifact, rollback baseline and the [release checks below](#verify-a-release) |
+| Technical leadership | What to keep, change or stop after a release or hold decision |
+
+For [v0.7.0](https://github.com/finance-lab-project/product/milestone/10), trace the editor’s decision table to the save and conflict tests in [#91](https://github.com/finance-lab-project/product/issues/91). Trace the [report glossary](https://github.com/finance-lab-project/product/issues/65) to the [annual totals](https://github.com/finance-lab-project/product/issues/92). A recorded zero counts toward the average. A missing observation does not. Link diagrams and examples to the relevant revisions and tests. The original issue criteria and SQLite scope still apply.
+
+### Management cadence
+
+- **Monthly roadmap review.** Add a dated comment to [#226](https://github.com/finance-lab-project/product/issues/226) once per calendar month. Compare outcomes, feedback, active and blocked work, cost, risk, dependencies and capacity. Propose priorities and one result to check next month. The [first review](https://github.com/finance-lab-project/product/issues/226#issuecomment-8151145218) records the two December releases. Anton selects work and approves any changes to scope or priority.
+- **Retrospective.** After verified publication or an explicit decision to hold or defer, compare the plan with the evidence. Discuss one technical decision and what the owner can explain independently after working with AI. Record up to three improvements, each with an owner, acceptance criterion and proposed priority. Start with the [v0.7.0 retrospective](https://github.com/finance-lab-project/product/issues/225).
+
+Both reviews sit outside the [release sequence](https://github.com/finance-lab-project/product/issues/84). They introduce no automated schedule, release gate or deployment authorization.
+
 ## Verify a release
 
 1. Match the reviewed `releases/<tag>.json` on product `main` to the open milestone by version, number and exact issue set. Each issue must be completed. Agree deferrals with Anton, record the reason and destination, then update the scope and repeat the [read-only check](https://github.com/finance-lab-project/product/blob/main/.github/workflows/readiness.yml).
@@ -60,9 +121,9 @@ The reviewer checks the exact PR head, findings and acceptance evidence. A new p
 
 ### Reproduce a hold
 
-From a clean product checkout with GitHub CLI read access, run `python3 scripts/scope.py v0.6.0`. This only reads public metadata. In the [held example](https://github.com/finance-lab-project/product/issues/84), [milestone 9](https://github.com/finance-lab-project/product/milestone/9) was already closed. The command exited nonzero with `Expected the open milestone for this version`. The milestone also included #224 alongside #81, while the [manifest](https://github.com/finance-lab-project/product/blob/main/releases/v0.6.0.json) listed only #81.
+From a clean product checkout with GitHub CLI read access, run `python3 scripts/scope.py v0.6.0`. This read-only check expects an open milestone. It rejects [milestone 9](https://github.com/finance-lab-project/product/milestone/9) after closure with `Expected the open milestone for this version`.
 
-Leave the milestone and manifest unchanged. Keep the [verified baseline](https://github.com/finance-lab-project/backend/issues/2) and the [owner’s HOLD](https://github.com/finance-lab-project/backend/issues/3) until Anton reconciles scope and makes a new decision.
+The [25 December review](https://github.com/finance-lab-project/product/issues/84) also found a scope mismatch. The [manifest at the time](https://github.com/finance-lab-project/product/blob/c1fa43fcfa985f77c0d614e1dd73597f5fb914da/releases/v0.6.0.json) listed only #81, while the milestone included #224. The owner kept the [verified baseline](https://github.com/finance-lab-project/backend/issues/2) until the scope was [reconciled](https://github.com/finance-lab-project/product/pull/239). The [decision record](https://github.com/finance-lab-project/backend/issues/3) confirms the 28 December release. Leave the closed milestone and published manifest unchanged.
 
 ## Public and private evidence
 
