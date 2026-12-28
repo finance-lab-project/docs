@@ -30,6 +30,12 @@ Follow the [contributor guide](./contribute.md) from intake through the componen
 
 The issue records the expected outcome, owner and exact inputs. A maintainer triages external suggestions before a project agent takes work. An internal handoff identifies the approved repository and base commit, scope, acceptance examples and verification commands. For user-interface work, a designer records the accepted proposal and its editable revision. A backend-only issue can proceed directly to implementation.
 
+Anton checks the independent review and required CI on the latest head before merging. Record the evidence in the product issue. The [Context Builder](https://github.com/finance-lab-project/product/issues/86) can assemble the pinned inputs for a handoff.
+
+### Historical handoffs
+
+The tracker links in this example preserve earlier evidence. Automatic pickup and agent merges are retired.
+
 ```mermaid
 flowchart TD
   T["Triaged issue"] --> D{"UI design needed?"}
@@ -42,7 +48,7 @@ flowchart TD
   Merge --> Receipt["Issue and verification links"]
 ```
 
-Anton checks the independent review and required CI on the latest head before merging. Record the evidence in the product issue. The [Context Builder](https://github.com/finance-lab-project/product/issues/86) can assemble the pinned inputs for a handoff.
+The reviewer checks the exact PR head, findings and acceptance evidence. A new push requires checks and review on that revision. Preserve the issue and branch when correcting a finding. The [sprint tracker](https://github.com/finance-lab-project/finance-lab/issues/243) documents agent pairing and handoff receipts. The [context builder issue](https://github.com/finance-lab-project/finance-lab/issues/236) tracks automation. Consult the destination repository’s contributor instructions and any pinned shared catalog before starting. The [public observability portal](https://finance-lab-project.github.io/observability/) reports measured activity. Provider token counts can be unavailable.
 
 ## Verify a release
 
