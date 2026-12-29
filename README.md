@@ -1,6 +1,6 @@
 # Finance Lab documentation
 
-Search [product issues](https://github.com/finance-lab-project/product/issues) before [opening a request](https://github.com/finance-lab-project/product/issues/new?template=work.yml&labels=component%3Adocs). Describe one outcome and list all affected components. Use the [private reporting form](https://github.com/finance-lab-project/finance-lab/security/advisories/new) for sensitive reports. See [contributing](CONTRIBUTING.md) for the PR workflow.
+Search [product issues](https://github.com/finance-lab-project/product/issues) before [opening a request](https://github.com/finance-lab-project/product/issues/new?template=work.yml&labels=component%3Adocs). Describe one outcome and list all affected components. Use the [private reporting form](https://github.com/finance-lab-project/product/security/advisories/new) for sensitive reports. See [contributing](CONTRIBUTING.md) for the PR workflow.
 
 Use Node.js 24.22.3 and the committed npm lockfile. Run `npm ci` followed by `npm run build` for the static site in `build/`. Run `npm start` for a local preview. The configured project URL prefix is `/docs/`.
 

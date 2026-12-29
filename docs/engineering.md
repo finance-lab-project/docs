@@ -2,7 +2,7 @@
 
 ## Repository ownership
 
-Start in [product](https://github.com/finance-lab-project/product). It owns the public queue, milestones, integration checks, release manifests and new releases. Each product revision pins four components as Git submodules.
+Start in [product](https://github.com/finance-lab-project/product). It owns the public queue, milestones, integration checks, release manifests and new releases. Use its [private reporting form](https://github.com/finance-lab-project/product/security/advisories/new) for vulnerabilities in any component. Each product revision pins four components as Git submodules.
 
 | Send a PR to | What belongs there |
 | --- | --- |
@@ -11,7 +11,7 @@ Start in [product](https://github.com/finance-lab-project/product). It owns the 
 | [docs](https://github.com/finance-lab-project/docs) | This handbook, walkthroughs and architecture decisions |
 | [observability](https://github.com/finance-lab-project/observability) | Metrics, dashboards, monitoring configuration and the public status renderer |
 
-[.github](https://github.com/finance-lab-project/.github) maintains the organization profile and shared agent instructions. The operator handles deployment, backup, restore and rollback in private `release-operations`. The [legacy repository](https://github.com/finance-lab-project/finance-lab) preserves earlier releases, redirects and private vulnerability reporting. [Backend #5](https://github.com/finance-lab-project/backend/issues/5) tracks the cutover and the separate archive decision.
+[.github](https://github.com/finance-lab-project/.github) maintains the organization profile and shared agent instructions. The operator handles deployment, backup, restore and rollback in private `release-operations`. The [legacy repository](https://github.com/finance-lab-project/finance-lab) preserves earlier releases and issue redirects. [Backend #5](https://github.com/finance-lab-project/backend/issues/5) tracks the cutover and the separate archive decision.
 
 ```mermaid
 flowchart TD
