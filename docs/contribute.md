@@ -2,7 +2,7 @@
 
 ## Choose one outcome
 
-Search [product issues](https://github.com/finance-lab-project/product/issues) before [opening a request](https://github.com/finance-lab-project/product/issues/new?template=work.yml). Describe who benefits, the affected [repositories](./engineering.md#repository-ownership), dependencies and a reproducible synthetic example with the expected result. One issue covers the whole change. Report vulnerabilities through the [private reporting form](https://github.com/finance-lab-project/finance-lab/security/advisories/new).
+Search [product issues](https://github.com/finance-lab-project/product/issues) before [opening a request](https://github.com/finance-lab-project/product/issues/new?template=work.yml). Describe who benefits, the affected [repositories](./engineering.md#repository-ownership), dependencies and a reproducible synthetic example with the expected result. One issue covers the whole change. Report vulnerabilities through the [private reporting form](https://github.com/finance-lab-project/product/security/advisories/new).
 
 Propose the [milestone](https://github.com/finance-lab-project/product/milestones) whose release goal includes the outcome. At triage, add the relevant component and work type labels. Anton confirms the version and issue set. Leave unscheduled work, recurring reviews and cross-release trackers outside release milestones. Only product issues belong in release scope.
 
